@@ -1,6 +1,5 @@
 # Headscale v0.29.8 configuration for Northflank.
-# Set HEADSCALE_SERVER_URL in the service environment to the generated HTTPS URL.
-server_url: https://replace-this-with-northflank-url.invalid
+server_url: https://p01--headscale-server--bhxmrgnr6n5y.code.run
 listen_addr: 0.0.0.0:8080
 metrics_listen_addr: ""
 grpc_listen_addr: 127.0.0.1:50443
@@ -40,6 +39,11 @@ policy:
 dns:
   magic_dns: false
   base_domain: headscale.internal
+  override_local_dns: false
+  nameservers:
+    global: []
+    split: {}
+  search_domains: []
 
 log:
   level: info
