@@ -16,4 +16,4 @@ COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint
 
 RUN chmod 0755 /usr/local/bin/railway-entrypoint /usr/local/bin/caddy /usr/local/bin/dynu-getroot
 
-CMD ["/usr/local/bin/railway-entrypoint"]
+ENTRYPOINT ["/usr/local/bin/railway-entrypoint"]
