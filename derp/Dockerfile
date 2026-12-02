@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27.4-alpine AS builder
 RUN go install tailscale.com/cmd/derper@latest \
  && go install github.com/go-acme/lego/v4/cmd/lego@latest
 
