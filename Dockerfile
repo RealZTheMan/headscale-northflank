@@ -6,8 +6,13 @@ WORKDIR /src
 COPY dynu-getroot.go .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /dynu-getroot ./dynu-getroot.go
 
-FROM docker.io/headscale/headscale:v0.29.8-debug
+FROM docker.io/headscale/headscale:v0.29.8-debug AS headscale
 
+# Use Alpine for the runtime because railway-entrypoint.sh requires /bin/sh.
+FROM alpine:3.22
+RUN apk add --no-cache ca-certificates tzdata
+
+COPY --from=headscale /ko-app/headscale /ko-app/headscale
 COPY --chmod=0755 --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 COPY --chmod=0755 --from=dynu-helper-builder /dynu-getroot /usr/local/bin/dynu-getroot
 COPY config.yaml /etc/headscale/config.yaml
