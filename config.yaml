@@ -1,5 +1,5 @@
-# Headscale v0.29.8 configuration for Northflank.
-server_url: https://p01--headscale-server--bhxmrgnr6n5y.code.run
+# Headscale v0.29.8 configuration, compatible with Northflank and Railway.
+server_url: http://127.0.0.1:8080
 listen_addr: 0.0.0.0:8080
 metrics_listen_addr: ""
 grpc_listen_addr: 127.0.0.1:50443
