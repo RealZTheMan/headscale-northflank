@@ -1,6 +1,6 @@
 {$HEADSCALE_TLS_HOSTNAME}:8080 {
 	tls {
-		dns dynu {$DYNU_API_TOKEN} {
+		dns dynu {$DYNU_API_KEY} {
 			own_domain {$DYNU_OWN_DOMAIN}
 		}
 	}
