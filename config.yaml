@@ -1,9 +1,11 @@
-# Headscale v0.29.8 configuration, compatible with Northflank and Railway.
-server_url: http://127.0.0.1:8080
-listen_addr: 0.0.0.0:8080
+# Headscale v0.29.8 behind Caddy on Railway's raw TCP proxy.
+server_url: https://headscaleitall.webredirect.org:28282
+listen_addr: 127.0.0.1:8081
 metrics_listen_addr: ""
 grpc_listen_addr: 127.0.0.1:50443
 grpc_allow_insecure: false
+tls_cert_path: ""
+tls_key_path: ""
 
 noise:
   private_key_path: /var/lib/headscale/noise_private.key
