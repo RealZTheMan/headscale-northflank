@@ -6,6 +6,6 @@ FROM alpine:3.22
 RUN apk add --no-cache ca-certificates
 COPY --from=builder /go/bin/derper /usr/local/bin/derper
 COPY --from=builder /go/bin/lego /usr/local/bin/lego
-COPY derp/entrypoint.sh /usr/local/bin/derp-entrypoint
+COPY entrypoint.sh /usr/local/bin/derp-entrypoint
 RUN chmod 0755 /usr/local/bin/derp-entrypoint
 ENTRYPOINT ["/usr/local/bin/derp-entrypoint"]
