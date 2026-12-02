@@ -13,7 +13,7 @@ CERT_DIR=/var/lib/derp-certs
 mkdir -p "$LEGO_DIR" "$CERT_DIR"
 
 echo "Requesting/renewing DERP TLS certificate for $DERP_HOSTNAME using Dynu DNS-01."
-/usr/local/bin/lego --path "$LEGO_DIR" --email "$ACME_EMAIL" --dns dynu --domains "$DERP_HOSTNAME" run
+/usr/local/bin/lego --path "$LEGO_DIR" --email "$ACME_EMAIL" --dns dynu --domains "$DERP_HOSTNAME" --accept-tos run
 
 cp "$LEGO_DIR/certificates/$DERP_HOSTNAME.crt" "$CERT_DIR/$DERP_HOSTNAME.crt"
 cp "$LEGO_DIR/certificates/$DERP_HOSTNAME.key" "$CERT_DIR/$DERP_HOSTNAME.key"
