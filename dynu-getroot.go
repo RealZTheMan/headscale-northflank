@@ -11,10 +11,10 @@ import (
 )
 
 func main() {
-	token := strings.TrimSpace(os.Getenv("DYNU_API_TOKEN"))
+	token := strings.TrimSpace(os.Getenv("DYNU_API_KEY"))
 	hostname := strings.TrimSpace(os.Getenv("HEADSCALE_TLS_HOSTNAME"))
 	if token == "" || hostname == "" {
-		fmt.Fprintln(os.Stderr, "DYNU_API_TOKEN and HEADSCALE_TLS_HOSTNAME are required")
+		fmt.Fprintln(os.Stderr, "DYNU_API_KEY and HEADSCALE_TLS_HOSTNAME are required")
 		os.Exit(2)
 	}
 
