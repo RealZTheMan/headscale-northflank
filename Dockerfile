@@ -8,12 +8,10 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /dynu-getroot ./dynu-ge
 
 FROM docker.io/headscale/headscale:v0.29.8-debug
 
-COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
-COPY --from=dynu-helper-builder /dynu-getroot /usr/local/bin/dynu-getroot
+COPY --chmod=0755 --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
+COPY --chmod=0755 --from=dynu-helper-builder /dynu-getroot /usr/local/bin/dynu-getroot
 COPY config.yaml /etc/headscale/config.yaml
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint
-
-RUN chmod 0755 /usr/local/bin/railway-entrypoint /usr/local/bin/caddy /usr/local/bin/dynu-getroot
+COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint
 
 ENTRYPOINT ["/usr/local/bin/railway-entrypoint"]
